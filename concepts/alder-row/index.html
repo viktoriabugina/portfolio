@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alder Row Residences — concept demo</title>
+<meta name="description" content="Concept demo: a scroll-driven development site that follows a residential building from the first footing to the keys.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16191c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=70" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=1">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');setTimeout(function(){document.documentElement.classList.add('ready')},2600);</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+
+<a class="skip" href="#building">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#stage" aria-label="Alder Row, back to top">Alder<span>Row</span></a>
+  <nav aria-label="Primary">
+    <a href="#residences" data-go>Residences</a>
+    <a href="#location" data-go>Location</a>
+    <a class="pill" href="#register" data-go>Register interest</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- 01 · THE BUILD: pinned, scroll drives the photographs -->
+<section class="stage" id="stage" aria-label="The build, stage by stage">
+  <div class="stage-media" aria-hidden="true">
+    <div class="fb">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=70" alt="" width="1800" height="1200" fetchpriority="high" decoding="async">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=70" alt="" width="1800" height="1200" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&w=1800&q=70" alt="" width="1800" height="1200" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=70" alt="" width="1800" height="1200" loading="lazy" decoding="async">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1800&q=70" alt="" width="1800" height="1200" loading="lazy" decoding="async">
+    </div>
+    <canvas id="gl"></canvas>
+    <div class="scrim"></div>
+  </div>
+
+  <div class="stage-copy">
+    <div class="st is-on" data-i="0">
+      <p class="st-no">Stage 01 of 05 · Groundwork</p>
+      <h1 class="st-h">Twenty-four homes, built in plain sight.</h1>
+      <p class="st-p">Alder Row is a nine-storey residence on a quiet corner of Austin. Follow every stage, from the first footing to the keys.</p>
+      <div class="st-cta"><a class="btn" href="#register" data-go>Register interest</a><a class="btn ghost" href="#building" data-go>See the building</a></div>
+    </div>
+    <div class="st" data-i="1">
+      <p class="st-no">Stage 02 of 05 · Structure</p>
+      <h2 class="st-h">A concrete frame, one floor at a time.</h2>
+      <p class="st-p">Post-tensioned slabs, tight tolerances and a site that stays open to our buyers on scheduled walk-throughs.</p>
+    </div>
+    <div class="st" data-i="2">
+      <p class="st-no">Stage 03 of 05 · Topping out</p>
+      <h2 class="st-h">Nine storeys, topped out.</h2>
+      <p class="st-p">The crane stays until the roof terrace is complete. Then the street gets its skyline back.</p>
+    </div>
+    <div class="st" data-i="3">
+      <p class="st-no">Stage 04 of 05 · Envelope</p>
+      <h2 class="st-h">Glazed, sealed and facing south.</h2>
+      <p class="st-p">Floor-to-ceiling windows on every living room, with the quiet that comes from triple glazing.</p>
+    </div>
+    <div class="st" data-i="4">
+      <p class="st-no">Stage 05 of 05 · Interiors</p>
+      <h2 class="st-h">Rooms you can already picture.</h2>
+      <p class="st-p">Oak floors, a proper kitchen and light from two sides. Four residence plans, one building.</p>
+      <div class="st-cta"><a class="btn" href="#residences" data-go>View the residences</a></div>
+    </div>
+  </div>
+
+  <ol class="rail" aria-hidden="true">
+    <li class="is-on"><span>Groundwork</span></li>
+    <li><span>Structure</span></li>
+    <li><span>Topping out</span></li>
+    <li><span>Envelope</span></li>
+    <li><span>Interiors</span></li>
+  </ol>
+</section>
+
+<!-- 02 · THE BUILDING -->
+<section class="building" id="building">
+  <div class="wrap">
+    <div class="b-head">
+      <p class="kicker">Alder Row · 1204 Alder Street</p>
+      <h2 class="split">Nine storeys on a quiet corner.</h2>
+    </div>
+    <div class="b-body">
+      <p class="lead">Twenty-four residences, a landscaped courtyard and a rooftop terrace, designed around daylight and drawn by a local studio that lives three blocks away.</p>
+      <dl class="spec">
+        <div><dt>Residences</dt><dd>24 <small>1 to 3 bedrooms</small></dd></div>
+        <div><dt>Storeys</dt><dd>9 <small>plus roof terrace</small></dd></div>
+        <div><dt>Parking</dt><dd>31 <small>EV-ready spaces</small></dd></div>
+        <div><dt>Size</dt><dd>742–1,920 <small>sq ft</small></dd></div>
+        <div><dt>Completion</dt><dd>Q3 2028 <small>estimated</small></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · RESIDENCES: horizontal on desktop, snap-scroll on phones -->
+<section class="homes" id="residences" aria-labelledby="homes-h">
+  <div class="homes-pin">
+    <div class="homes-head wrap">
+      <h2 id="homes-h" class="split">Four plans. Pick your floor.</h2>
+      <p class="homes-note">Scroll sideways</p>
+    </div>
+    <div class="track" tabindex="0" role="region" aria-label="Residence plans">
+      <article class="home">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1100&q=70" alt="Bright open-plan living room with herringbone floor" width="1100" height="1400" loading="lazy" decoding="async"></div>
+        <div class="home-t">
+          <h3><span>A</span> One bedroom</h3>
+          <ul>
+            <li><b>742</b> sq ft</li><li><b>1</b> bath</li><li>Floors <b>2–5</b></li>
+          </ul>
+          <p class="price">From $489,000*</p>
+        </div>
+      </article>
+      <article class="home">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=1100&q=70" alt="Living and dining room with warm wood floor and large windows" width="1100" height="1400" loading="lazy" decoding="async"></div>
+        <div class="home-t">
+          <h3><span>B</span> Two bedroom</h3>
+          <ul>
+            <li><b>1,086</b> sq ft</li><li><b>2</b> bath</li><li>Floors <b>2–7</b></li>
+          </ul>
+          <p class="price">From $689,000*</p>
+        </div>
+      </article>
+      <article class="home">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=70" alt="Modern living room with a timber feature wall" width="1100" height="1400" loading="lazy" decoding="async"></div>
+        <div class="home-t">
+          <h3><span>C</span> Two bedroom and den</h3>
+          <ul>
+            <li><b>1,310</b> sq ft</li><li><b>2</b> bath</li><li>Floors <b>4–8</b></li>
+          </ul>
+          <p class="price">From $845,000*</p>
+        </div>
+      </article>
+      <article class="home">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1100&q=70" alt="Penthouse-style living room with tall windows" width="1100" height="1400" loading="lazy" decoding="async"></div>
+        <div class="home-t">
+          <h3><span>D</span> Three bedroom, top floor</h3>
+          <ul>
+            <li><b>1,920</b> sq ft</li><li><b>3</b> bath</li><li>Floor <b>9</b></li>
+          </ul>
+          <p class="price">From $1,390,000*</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · LOCATION -->
+<section class="loc" id="location">
+  <div class="wrap loc-grid">
+    <div class="loc-media"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=70" alt="Glass towers seen from street level" width="1800" height="1200" loading="lazy" decoding="async"></div>
+    <div class="loc-copy">
+      <h2 class="split">Close to everything, quiet at night.</h2>
+      <ul class="times">
+        <li><b>4 min</b><span>walk to the grocery and the café row</span></li>
+        <li><b>9 min</b><span>walk to the river trail</span></li>
+        <li><b>12 min</b><span>by bike to downtown</span></li>
+        <li><b>18 min</b><span>drive to the airport</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · REGISTER -->
+<section class="reg" id="register" aria-labelledby="reg-h">
+  <div class="wrap reg-grid">
+    <div>
+      <h2 id="reg-h" class="split">Tell us what you are looking for.</h2>
+      <p class="lead">We will send plans, pricing and the next site walk-through date. No call unless you ask for one.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="f">
+        <label for="n">Full name</label>
+        <input id="n" name="name" autocomplete="name" required aria-describedby="n-e">
+        <span class="err" id="n-e" role="alert"></span>
+      </div>
+      <div class="f">
+        <label for="e">Email</label>
+        <input id="e" name="email" type="email" autocomplete="email" required aria-describedby="e-e">
+        <span class="err" id="e-e" role="alert"></span>
+      </div>
+      <div class="f two">
+        <div>
+          <label for="s">Home size</label>
+          <select id="s" name="size"><option>1 bedroom</option><option>2 bedrooms</option><option>2 bedrooms and den</option><option>3 bedrooms</option></select>
+        </div>
+        <div>
+          <label for="t">Moving in</label>
+          <select id="t" name="when"><option>As soon as possible</option><option>Within 12 months</option><option>Just looking</option></select>
+        </div>
+      </div>
+      <button class="btn big" type="submit">Send me the plans</button>
+      <p class="fine">Demo form: nothing is sent or stored.</p>
+      <p class="ok" id="ok" role="status" hidden>Thank you. In a live site this is where the plans would arrive.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Concept demo.</b> Alder Row is a fictional development. Names, prices*, dates and distances are placeholders for a real client’s content. Photography via Unsplash.</p>
+  </div>
+</footer>
+
+<div class="tag" role="note">Concept demo · not a real project</div>
+
+<script src="vendor/gsap.min.js?v=1"></script>
+<script src="vendor/ScrollTrigger.min.js?v=1"></script>
+<script src="vendor/SplitText.min.js?v=1"></script>
+<script src="vendor/lenis.min.js?v=1"></script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
